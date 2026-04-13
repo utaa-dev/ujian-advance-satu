@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav__controller"
+    app:startDestination="@id/upcomingEventFragment">
+
+    <fragment
+        android:id="@+id/upcomingEventFragment"
+        android:name="com.example.happenix.ui.UpcomingEventFragment"
+        android:label="fragment_upcoming_event"
+        tools:layout="@layout/fragment_upcoming_event" >
+        <action
+            android:id="@+id/action_upcomingEventFragment_to_detailEventFragment"
+            app:destination="@id/detailEventFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/favoriteEventFragment"
+        android:name="com.example.happenix.ui.FavoriteEventFragment"
+        android:label="fragment_favorite_event"
+        tools:layout="@layout/fragment_favorite_event" >
+        <action
+            android:id="@+id/action_favoriteEventFragment_to_detailEventFragment"
+            app:destination="@id/detailEventFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/finishingEventFragment"
+        android:name="com.example.happenix.ui.FinishedEventFragment"
+        android:label="fragment_finishing_event"
+        tools:layout="@layout/fragment_finished_event" >
+        <action
+            android:id="@+id/action_finishingEventFragment_to_detailEventFragment"
+            app:destination="@id/detailEventFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingFragment"
+        android:name="com.example.happenix.ui.SettingsFragment"
+        android:label="fragment_setting"
+        tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/detailEventFragment"
+        android:name="com.example.happenix.ui.DetailEventFragment"
+        android:label="DetailEventFragment"
+        tools:layout="@layout/fragment_detail_event">
+
+        <argument
+            android:name="eventId"
+            app:argType="integer"/>
+    </fragment>
+
+</navigation>
