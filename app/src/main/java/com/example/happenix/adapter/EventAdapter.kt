@@ -7,7 +7,6 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.happenix.data.local.entity.EventEntity
-import com.example.happenix.data.remote.response.ListEventsItem
 import com.example.happenix.databinding.ItemEventBinding
 
 

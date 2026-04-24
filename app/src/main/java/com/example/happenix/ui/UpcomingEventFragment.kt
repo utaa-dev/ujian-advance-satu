@@ -1,7 +1,9 @@
 package com.example.happenix.ui
 
 import android.os.Bundle
-import android.view.*
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -10,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.happenix.adapter.EventAdapter
 import com.example.happenix.data.remote.repository.Result
 import com.example.happenix.databinding.FragmentUpcomingEventBinding
-import com.example.happenix.di.EventInjection
 import com.example.happenix.viewmodel.EventViewModel
 import com.example.happenix.viewmodel.ViewModelFactory
 
@@ -31,10 +32,9 @@ class UpcomingEventFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-
+        super.onViewCreated(view, savedInstanceState)
 
         val factory = ViewModelFactory.getInstance(requireContext())
-
         viewModel = ViewModelProvider(this, factory)[EventViewModel::class.java]
 
         adapter = EventAdapter { event ->
@@ -46,11 +46,13 @@ class UpcomingEventFragment : Fragment() {
         binding.rvEventUpcoming.layoutManager = LinearLayoutManager(requireContext())
         binding.rvEventUpcoming.adapter = adapter
 
+        observeUpcomingEvents()
+    }
+
+    private fun observeUpcomingEvents() {
         viewModel.getUpcomingEvents().observe(viewLifecycleOwner) { result ->
             when (result) {
-                is Result.Loading -> {
-                    binding.progressBar.visibility = View.VISIBLE
-                }
+                is Result.Loading -> binding.progressBar.visibility = View.VISIBLE
                 is Result.Error -> {
                     binding.progressBar.visibility = View.GONE
                     Toast.makeText(context, result.error, Toast.LENGTH_SHORT).show()
@@ -58,7 +60,6 @@ class UpcomingEventFragment : Fragment() {
                 is Result.Success -> {
                     binding.progressBar.visibility = View.GONE
                     adapter.submitList(result.data)
-
                 }
             }
         }

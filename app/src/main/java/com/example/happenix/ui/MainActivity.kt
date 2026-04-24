@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.example.happenix.R
@@ -26,7 +27,6 @@ class MainActivity : AppCompatActivity() {
         setupNavController()
 
         val pref = SettingPreferences.getInstance(dataStore)
-
         val mainViewModel = ViewModelProvider(
             this,
             SettingViewModelFactory(pref))[MainViewModel::class.java]
@@ -39,10 +39,30 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
     private fun setupNavController() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
+
         binding.bottomNav.setupWithNavController(navController)
+
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            val builder = NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .setRestoreState(true)
+                .setPopUpTo(navController.graph.startDestinationId, false, true)
+
+            when (item.itemId) {
+                R.id.upcomingEventFragment,
+                R.id.finishingEventFragment,
+                R.id.favoriteEventFragment,
+                R.id.settingFragment -> {
+                    navController.navigate(item.itemId, null, builder.build())
+                    true
+                }
+                else -> false
+            }
+        }
     }
 }

@@ -3,7 +3,6 @@ package com.example.happenix.data.remote.repository
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
 import androidx.lifecycle.map
-import com.example.happenix.data.remote.repository.Result
 import com.example.happenix.data.local.entity.EventEntity
 import com.example.happenix.data.local.room.EventDao
 import com.example.happenix.data.remote.retrofit.ApiService
@@ -15,13 +14,10 @@ class EventRepository(
 
     fun getUpcomingEvents(): LiveData<Result<List<EventEntity>>> = liveData {
         emit(Result.Loading)
-
         try {
             val response = apiService.getUpcomingEvents()
-
             val events = response.listEvents.map { event ->
                 val existing = eventDao.getEventById(event.id)
-
                 EventEntity(
                     id = event.id,
                     name = event.name,
@@ -40,12 +36,10 @@ class EventRepository(
                     isUpcoming = true
                 )
             }
-
             eventDao.insertAll(events)
         } catch (e: Exception) {
             emit(Result.Error(e.message.toString()))
         }
-
         emitSource(
             eventDao.getUpcomingEvents().map { Result.Success(it) }
         )
@@ -53,13 +47,10 @@ class EventRepository(
 
     fun getFinishedEvents(): LiveData<Result<List<EventEntity>>> = liveData {
         emit(Result.Loading)
-
         try {
             val response = apiService.getFinishedEvents()
-
             val events = response.listEvents.map { event ->
                 val existing = eventDao.getEventById(event.id)
-
                 EventEntity(
                     id = event.id,
                     name = event.name,
@@ -78,26 +69,51 @@ class EventRepository(
                     isUpcoming = false
                 )
             }
-
             eventDao.insertAll(events)
         } catch (e: Exception) {
             emit(Result.Error(e.message.toString()))
         }
-
         emitSource(
             eventDao.getFinishedEvents().map { Result.Success(it) }
         )
     }
 
+    fun searchEvents(query: String): LiveData<Result<List<EventEntity>>> = liveData {
+        emit(Result.Loading)
+        try {
+            val response = apiService.searchEvents(query = query)
+            val events = response.listEvents.map { event ->
+                val existing = eventDao.getEventById(event.id)
+                EventEntity(
+                    id = event.id,
+                    name = event.name,
+                    ownerName = event.ownerName,
+                    summary = event.summary,
+                    imageLogo = event.imageLogo,
+                    isFavorite = existing?.isFavorite ?: false,
+                    beginTime = event.beginTime,
+                    endTime = event.endTime,
+                    cityName = event.cityName,
+                    category = event.category,
+                    quota = event.quota,
+                    registrants = event.registrants,
+                    description = event.description,
+                    mediaCover = event.mediaCover,
+                    isUpcoming = true // default to upcoming for search results display
+                )
+            }
+            emit(Result.Success(events))
+        } catch (e: Exception) {
+            emit(Result.Error(e.message.toString()))
+        }
+    }
+
     fun getDetailEvent(id: Int): LiveData<Result<EventEntity>> = liveData {
         emit(Result.Loading)
-
         val local = eventDao.getEventById(id)
         if (local != null) emit(Result.Success(local))
-
         try {
             val response = apiService.getDetailEvent(id)
-
             val event = EventEntity(
                 id = response.id,
                 name = response.name,
@@ -115,10 +131,8 @@ class EventRepository(
                 mediaCover = response.mediaCover,
                 isUpcoming = true
             )
-
             eventDao.insertAll(listOf(event))
             emit(Result.Success(event))
-
         } catch (e: Exception) {
             if (local == null) {
                 emit(Result.Error("No data"))
@@ -138,5 +152,3 @@ class EventRepository(
         return eventDao.isFavorite(id)
     }
 }
-
-

@@ -37,7 +37,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_launcher_background"/>
+                        android:src="@drawable/ic_launcher_background"
+                        android:contentDescription="@string/title_detail"/>
                 </com.google.android.material.card.MaterialCardView>
 
                 <ImageView
@@ -49,7 +50,8 @@
                     android:padding="12dp"
                     android:background="@drawable/bg_rounded_favorite"
                     android:src="@drawable/ic_favorite_gray"
-                    android:elevation="8dp"/>
+                    android:elevation="8dp"
+                    android:contentDescription="@string/favorite"/>
 
             </FrameLayout>
 
@@ -76,10 +78,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Start the event : "
+                        android:text="@string/label_start_event"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
-
 
                     <TextView
                         android:id="@+id/tv_begin_time"
@@ -99,10 +100,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Finished the event : "
+                        android:text="@string/label_finished_event"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
-
 
                     <TextView
                         android:id="@+id/tv_end_time"
@@ -122,10 +122,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Location : "
+                        android:text="@string/label_location"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
-
 
                     <TextView
                         android:id="@+id/tv_location"
@@ -145,10 +144,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Category : "
+                        android:text="@string/label_category"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
-
 
                     <TextView
                         android:id="@+id/tv_category"
@@ -168,10 +166,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Owner : "
+                        android:text="@string/label_owner"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
-
 
                     <TextView
                         android:id="@+id/tv_owner"
@@ -191,7 +188,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Qouta : "
+                        android:text="@string/label_quota"
                         android:layout_marginTop="12dp"
                         android:textColor="?attr/colorOnSurface"/>
 
@@ -208,12 +205,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Summary"
+                    android:text="@string/label_summary"
                     android:layout_marginTop="12dp"
-                    android:textSize="16dp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"/>
-
 
                 <TextView
                     android:id="@+id/tv_summary"
@@ -227,12 +223,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Description "
+                    android:text="@string/label_description"
                     android:layout_marginTop="12dp"
-                    android:textSize="16dp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"/>
-
 
                 <TextView
                     android:id="@+id/tv_description"
